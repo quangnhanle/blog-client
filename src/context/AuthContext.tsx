@@ -1,27 +1,13 @@
 import {
-  createContext,
   useState,
   useEffect,
   useCallback,
+  useRef,
   type ReactNode,
 } from "react";
 import { authService } from "@/services/authService";
-import type {
-  AuthUser,
-  LoginRequest,
-  SignupRequest,
-} from "@/types/auth";
-
-interface AuthContextType {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  login: (data: LoginRequest) => Promise<void>;
-  signup: (data: SignupRequest) => Promise<void>;
-  logout: () => void;
-}
-
-export const AuthContext = createContext<AuthContextType | null>(null);
+import { AuthContext } from "@/context/auth-context";
+import type { AuthUser, LoginRequest, SignupRequest } from "@/types/auth";
 
 function parseJwtPayload(token: string): AuthUser | null {
   try {
@@ -42,10 +28,16 @@ function parseJwtPayload(token: string): AuthUser | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const hasInitializedAuth = useRef(false);
 
   const isAuthenticated = user !== null;
 
   useEffect(() => {
+    if (hasInitializedAuth.current) {
+      return;
+    }
+    hasInitializedAuth.current = true;
+
     const initAuth = async () => {
       const refreshToken = localStorage.getItem("refresh_token");
       if (!refreshToken) {

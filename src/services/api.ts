@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_BASE_URL || "http://localhost:8081";
+
 const api = axios.create({
-  baseURL: "http://localhost:8081",
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -63,7 +65,7 @@ api.interceptors.response.use(
 
       try {
         const { data } = await axios.post(
-          "http://localhost:8081/auth/refresh-token",
+          `${BASE_URL}/auth/refresh-token`,
           { refreshToken },
           { headers: { "Content-Type": "application/json" } }
         );
