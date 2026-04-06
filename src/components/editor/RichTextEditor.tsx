@@ -27,10 +27,8 @@ export default function RichTextEditor({
         [{ script: "sub" }, { script: "super" }],
         [{ list: "ordered" }, { list: "bullet" }, { list: "check" }],
         [{ indent: "-1" }, { indent: "+1" }],
-        [{ align: [] }, { direction: "rtl" }],
+        [{ align: [] }],
         ["blockquote", "code-block"],
-        ["link", "image", "video"],
-        ["clean"],
       ],
       clipboard: {
         matchVisual: false,
@@ -64,9 +62,6 @@ export default function RichTextEditor({
       "direction",
       "blockquote",
       "code-block",
-      "link",
-      "image",
-      "video",
     ],
     []
   );
